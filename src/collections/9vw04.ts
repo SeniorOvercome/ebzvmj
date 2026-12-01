@@ -1,0 +1,585 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+import { SingletonCollection } from "../core/collection.ts";
+import {
+  assets,
+  community,
+  compressed,
+  confirmation,
+  decrease,
+  digest,
+  fact,
+  funding,
+  increase,
+  official,
+  party,
+  PartyKind,
+  profile,
+} from "../core/parts.ts";
+import { puzzle } from "../core/puzzle.ts";
+
+/**
+ * A post by the author on X, by its ID.
+ *
+ * @param {string} id - The status ID.
+ * @returns {string} The post's URL.
+ */
+function post(id: string): string {
+  return `https://x.com/GemfinderOfX/status/${id}`;
+}
+
+/** The puzzle: one paragraph, the token 9vw04, the address and a grid of coloured characters. */
+const ANNOUNCEMENT = post("1870319691295764655");
+
+/** The private key example: 9vw04 twice, everything else masked. */
+const EXAMPLE = post("1874632897459871930");
+
+/** The author's January 13 post with additional hints. */
+const ADDITIONAL = post("1878634169410203733");
+
+/** The picture, at the size X stores the upload. The file under `assets/` is these bytes. */
+const PICTURE = "https://pbs.twimg.com/media/GfS12G-WUAE_Lt2.jpg?name=orig";
+
+/** The Daniel Shanks meme from January 6, 2025. */
+const SHANKS = "https://pbs.twimg.com/media/Ggn3IcdXIAgCAME.jpg";
+
+/** The rainbow GIF the author confirmed as a new hint, November 16, 2026. */
+const RAINBOW = "https://video.twimg.com/tweet_video/HXOA-CObYAADAp2.mp4";
+
+/** The rainbow table with a hash on its plate, November 24, 2026. */
+const TABLE = "https://pbs.twimg.com/media/HX3YslUaAAE5Viu.jpg?name=orig";
+
+/** The November 21, 2026 reply about the zero Base58 doesn't have. */
+const FACE_VALUE = post("2124012727668748461");
+
+/** The BINGO GIF under a question about lowercase letters, November 27, 2026. */
+const BINGO = "https://video.twimg.com/tweet_video/HYJvv9jaUAEd5Ac.mp4";
+
+/** Three rainbow table chains, posted without a word on December 8, 2026. */
+const CHAINS = "https://pbs.twimg.com/media/HZDSNe1aoAAZnst.jpg?name=orig";
+
+/** The December 9, 2026 post pointing players at privatekeys.pw. */
+const STARTING_PLACE = post("2130716105316642937");
+
+/**
+ * A player's post on X, by handle and ID. Kept where the author's whole answer is a word.
+ *
+ * @param {string} handle - The player's handle.
+ * @param {string} id - The post ID.
+ * @returns {string} The post's URL.
+ */
+function player(handle: string, id: string): string {
+  return `https://x.com/${handle}/status/${id}`;
+}
+
+/** The mirror picture of December 11, 2026, the first place a map shows up. */
+const MIRROR_POST = post("2131392651085906022");
+
+/** The mirror picture at the size X stores the upload. */
+const MIRROR = "https://pbs.twimg.com/media/HZQ6UfqbsAAqqvj.jpg?name=orig";
+
+/** The GIF under a player's screenshot of a 92,404 sat output, December 12, 2026. */
+const ROLL_SAFE = "https://video.twimg.com/tweet_video/HZTRwklagAAdrBY.mp4";
+
+/** The December 14, 2026 post titled Indicium, an ASCII computer with [55] on the tower. */
+const INDICIUM_POST = post("2132360735246409792");
+
+/** The Indicium picture at the size X stores the upload. */
+const INDICIUM = "https://pbs.twimg.com/media/HZeqyYobMAANAIt.jpg?name=orig";
+
+/** The December 17, 2026 announcement of a map within 48 hours. */
+const MAP_SOON = post("2133434747569504307");
+
+/** The drive-thru order of 55s and 100s, December 17, 2026. */
+const DRIVE_THRU =
+  "https://video.twimg.com/amplify_video/2133435765917114368/vid/avc1/1886x1320/xBkp0Ni2hKpCWOOj.mp4?tag=29";
+
+/** The December 18, 2026 word count of the puzzle post, by a chatbot. */
+const WORDS_POST = post("2133771161414848744");
+
+/** The word count picture at the size X stores the upload. */
+const WORDS = "https://pbs.twimg.com/media/HZytkDObgAAh2_t.jpg?name=orig";
+
+/** The list of seed phrases for accounts 1116 to 1144, December 19, 2026. */
+const SEEDS_POST = post("2134199363799068845");
+
+/** The seed phrase picture at the size X stores the upload. */
+const SEEDS = "https://pbs.twimg.com/media/HZ4zAsmaEAAoeTE.jpg?name=orig";
+
+/** Aall Roads Lead to 9vw04, through a sight, December 19, 2026. */
+const SIGHT = "https://pbs.twimg.com/media/HZ7p4q8aAAAiIqJ.jpg?name=orig";
+
+/** The December 19, 2026 post saying the map needs basic knowledge of the puzzle. */
+const INTEGRITY = post("2134415444220223695");
+
+/** The countdown post: Map, then 4:55:55. */
+const COUNTDOWN = post("2134431419707650310");
+
+/** The map itself, opened on December 19, 2026 at 23:55:55 UTC. */
+const MAP = post("2134437605089644598");
+
+/** The December 20, 2026 tally of solved map parts. */
+const PARTS = post("2134446406723318184");
+
+/** Newspaper columns with 55 scattered through them, December 20, 2026. */
+const NEWSPAPER =
+  "https://video.twimg.com/amplify_video/2134724534171574272/vid/avc1/1080x614/KMjxOtaedSNUdRJq.mp4?tag=29";
+
+/** A WIF hidden in one post, which holds everything for the key, the author says, rainbows aside. */
+export const gemfinderOfX9vw04 = puzzle({
+  id: "9vw04",
+  chain: "bitcoin",
+  address: "bc1qr5mssp6snmduqp9enx4dzmcxvk7qw83lceyy2v",
+  sourceUrl: ANNOUNCEMENT,
+  startedAt: "2024-12-21 04:05:37",
+  preGenesis: true,
+  pubkey: compressed("039d7ce87733444acfde33960964344d8201d2d92ccdad0f5045e40fdcf963475b"),
+  prize: 0.0202076,
+  hints: [
+    official(
+      "Today I wanted to do something special. I’ve been in Bitcoin for many years now. And I’ve loved it. I want to have you all the chance to win 0.02 bitcoin ≈ $2,000.00 best of luck to you all. Everything for the private key can be found within this message.",
+      ANNOUNCEMENT,
+      { date: "2024-12-21" },
+    ),
+    official("Address⬇️ showing proof of funds. 9vw04", ANNOUNCEMENT, { date: "2024-12-21" }),
+    official("I don’t really like rainbows.", post("1870866790752141328"), { date: "2024-12-22" }),
+    official(
+      "All the clues are in the post… you just aren’t looking hard enough.",
+      post("1874575103230652759"),
+      { date: "2025-01-01" },
+    ),
+    official(
+      "All 5 of these numbers and letters appear 2 times in the private key example",
+      EXAMPLE,
+      { date: "2025-01-02" },
+    ),
+    official("******9vw04********************9vw04", EXAMPLE, { date: "2025-01-02" }),
+    official(
+      "Remember everything and I mean everything. Every word is a clue sometimes you just need to look in the mirror",
+      post("1875410257754882121"),
+      { date: "2025-01-04" },
+    ),
+    official("I don’t like rainbows. Everything else is in the post", post("1875574373853360303"), {
+      date: "2025-01-04",
+    }),
+    official(
+      "It’s there you just need to find the small thing everybody has overlooked so far",
+      post("1875737695177339343"),
+      { date: "2025-01-05" },
+    ),
+    official("WIF", post("1875982446598181044"), { date: "2025-01-05" }),
+    official("THE FACE YOU MAKE WHEN PPL OVERLOOK THE OBVIOUS", post("1876302447796486163"), {
+      date: "2025-01-06",
+    }),
+    official("Nope just your Brian and everything in the post", post("1877378647050338548"), {
+      date: "2025-01-09",
+    }),
+    official(
+      "Some additional hints for you guys. Yes it is a WIF and it may not seem possible but I can assure you that it is 100% possible.",
+      ADDITIONAL,
+      { date: "2025-01-13" },
+    ),
+    official("I don’t like rainbows is a hit", ADDITIONAL, { date: "2025-01-13" }),
+    official(
+      "And another hit was a imagine of Daniel shanks the creator of “baby step giant step” and trust me that’s very important here",
+      ADDITIONAL,
+      { date: "2025-01-13" },
+    ),
+    official(
+      "Also the last hint.  the spelling is incorrect on purpose 😉",
+      post("1878635172754788512"),
+      { date: "2025-01-13" },
+    ),
+    official(
+      "The Bitcoin is still there. All the clues are too. Grind",
+      post("2022387091565613567"),
+      { date: "2026-02-13" },
+    ),
+    official(
+      "Every Nth character has something to say there could be a fixed interval skip cipher hidden in the sequence",
+      post("2027938957112279215"),
+      { date: "2026-03-01" },
+    ),
+    official("A rainbow over a sea of clouds (GIF)", post("2122181658984284485"), {
+      confirmation: confirmation(
+        post("2122360200921550936"),
+        "The author's Yes when asked if the GIF was a new hint",
+      ),
+      date: "2026-11-16",
+    }),
+    official(
+      "Yes it is a 0 ( zero ) not a “o” and yes it appears as is in the WIF",
+      post("2122436606015713739"),
+      { date: "2026-11-16" },
+    ),
+    official(
+      "Yes you are correct, it’s meant to be a puzzle remember? I’ve given a lot of clues and 1 person was really close. Everything I’ve said and wrote has a reason even if technically not “correct”",
+      FACE_VALUE,
+      { date: "2026-11-21" },
+    ),
+    official("The main idea of this is not taking things at face value.", FACE_VALUE, {
+      date: "2026-11-21",
+    }),
+    official(
+      "Good luck to all of you still working on this. I’ve seen a handful of you guys making some leeway.",
+      post("2125092863038124541"),
+      { date: "2026-11-24" },
+    ),
+    official(
+      "I’d say a little bit of understanding with math would be helpful (ai can do it if you couldn’t) but the main thing is utility of the repeated hints “🌈”",
+      post("2125356189613781186"),
+      { date: "2026-11-24" },
+    ),
+    official(
+      "A BINGO GIF, the reply to how 9vw04 can appear in the WIF when the grid has no lowercase letters",
+      post("2126384850781475133"),
+      { date: "2026-11-27" },
+    ),
+    official(
+      "A few of you guys are making good headway on the puzzle!",
+      post("2130391382930112544"),
+      {
+        date: "2026-12-08",
+      },
+    ),
+    official("Rainbow table my friend 😊", post("2130427801325154716"), { date: "2026-12-08" }),
+    official(
+      "Three rainbow table chains, plaintexts and hashes linked by H and R1 to R3 (picture)",
+      post("2130433759522791891"),
+      { date: "2026-12-08" },
+    ),
+    official(
+      "Wouldn’t be much of a puzzle if I said so, you got it a few people are so so close",
+      post("2130463673206616566"),
+      { date: "2026-12-09" },
+    ),
+    official("This is a good starting place if you are attempting my puzzle!", STARTING_PLACE, {
+      date: "2026-12-09",
+    }),
+    official("https://privatekeys.pw/puzzles/9vw04", STARTING_PLACE, { date: "2026-12-09" }),
+    official(
+      "The grid is exactly how I designed it to be. There aren’t any mistakes. And like I’ve said before any “mistakes” are intentional mistakes 🤫",
+      post("2131391353125028187"),
+      { date: "2026-12-11" },
+    ),
+    official(
+      "A man pointing at his reflection, the puzzle grid over both faces, and a caption: “Those grey numbers aren’t shift instructions —they’re a map. They tell you which characters to take, and in what order.” (picture)",
+      MIRROR_POST,
+      { date: "2026-12-11" },
+    ),
+    official("Key is in WIF format", post("2131496096644104326"), { date: "2026-12-11" }),
+    official("I sent it like that  for a reason.", post("2131559163004350926"), {
+      date: "2026-12-12",
+    }),
+    official(
+      "I made it challenging yes, what’s that old saying? Iron sharpens iron something along those lines…",
+      post("2131625975339438263"),
+      { date: "2026-12-12" },
+    ),
+    official(Array.from({ length: 55 }, () => "9vw04").join(" "), post("2131878249080951135"), {
+      date: "2026-12-12",
+    }),
+    official("Indicium", INDICIUM_POST, { date: "2026-12-14" }),
+    official(
+      "A computer in ASCII art, its screen reading 11 22 33 44 66 77 88 99, Ask an empty wallet what it's worth and 1 + e^(2πi/3) + e^(4πi/3), its tower marked [55] (picture)",
+      INDICIUM_POST,
+      { date: "2026-12-14" },
+    ),
+    official(
+      "What we call chaos is just patterns we haven't recognized.",
+      post("2132902986234179741"),
+      { date: "2026-12-15" },
+    ),
+    official(
+      "Map [ path ] in 48 hours. It won’t be the solution but it till help point you in the direction of finding it.",
+      MAP_SOON,
+      { date: "2026-12-17" },
+    ),
+    official("- wait maybe I did say that?", MAP_SOON, { date: "2026-12-17" }),
+    official(
+      "A drive-thru order screen of 55s and 100s, one line of 155, total $680.00 (video)",
+      post("2133435811232448699"),
+      { date: "2026-12-17" },
+    ),
+    official("[5] [5]", post("2133451812653183155"), { date: "2026-12-17" }),
+    community(
+      "Does colour matter for every character?",
+      player("Kashifl03677670", "2133647087770423746"),
+      {
+        confirmation: confirmation(post("2133648275425370377"), "The author's Yes"),
+        date: "2026-12-17",
+      },
+    ),
+    official("Hey @grok how many words are in this post ?", post("2133769936602534093"), {
+      date: "2026-12-18",
+    }),
+    official("Claude is better than grok anyway", WORDS_POST, { date: "2026-12-18" }),
+    official(
+      "A chatbot's count of 55 words in the puzzle post: 49 in the main message and 6 in “Address showing proof of funds. 9vw04” (picture)",
+      WORDS_POST,
+      { date: "2026-12-18" },
+    ),
+    official(
+      "You’re a top contender for the winner. Once the map ( path ) is up I’m sure you’ll figure it out. Godspeed",
+      post("2133783117966286992"),
+      { date: "2026-12-18" },
+    ),
+    official("What can I say it’s an pretty important number", post("2134152339368157472"), {
+      date: "2026-12-19",
+    }),
+    official("Just typed it up as an example", post("2134161834106310905"), {
+      date: "2026-12-19",
+    }),
+    official("A list of seed phrases for accounts 1116 to 1144 (picture)", SEEDS_POST, {
+      date: "2026-12-19",
+    }),
+    community(
+      "Is this the map? So we need to find bip39 wordlist from the post?",
+      player("solver1998", "2134216092134334854"),
+      {
+        confirmation: confirmation(post("2134312692450205998"), "The author's No not map."),
+        date: "2026-12-19",
+      },
+    ),
+    community("It's a map ? 👀", player("Kashifl03677670", "2134310134260314552"), {
+      confirmation: confirmation(post("2134312717796397404"), "The author's No not yet"),
+      date: "2026-12-19",
+    }),
+    official(
+      "About 3 months it was before any half decent AI so it was all by hand I was expecting 6-12 months solve time.",
+      post("2134378289288593558"),
+      { date: "2026-12-19" },
+    ),
+    official(
+      "Map is getting closer will be a fun interactive site not a mundane post.",
+      post("2134396455779766739"),
+      { date: "2026-12-19" },
+    ),
+    official(
+      "Aall Roads Lead to 9vw04, handwritten on lined paper and seen through a sight (picture)",
+      post("2134400436551762381"),
+      { date: "2026-12-19" },
+    ),
+    official(
+      "To keep the integrity of the puzzle the “map” will require basic knowledge of this puzzle.",
+      INTEGRITY,
+      { date: "2026-12-19" },
+    ),
+    official(
+      "It’s not going to be a hard thing to understand once you see it. But I hope you will all enjoy it and explore it THOROUGHLY VERY VERY THOROUGHLY.",
+      INTEGRITY,
+      { date: "2026-12-19" },
+    ),
+    official("Map", COUNTDOWN, { date: "2026-12-19" }),
+    official("4:55:55", COUNTDOWN, { date: "2026-12-19" }),
+    official("4:55:55 PM MST / 23:55:55 UTC", post("2134432043266363788"), {
+      date: "2026-12-19",
+    }),
+    official("Explore it all very thoroughly.", MAP, { date: "2026-12-19" }),
+    official("All hints from original post remain correct.", MAP, { date: "2026-12-19" }),
+    official("Aall roads lead to 9vw04", MAP, { date: "2026-12-19" }),
+    official("https://9vw04.9vw04.workers.dev", MAP, { date: "2026-12-19" }),
+    official("Looks like 1/2/4/5 have been figured out!", PARTS, { date: "2026-12-20" }),
+    official(
+      "Each part also has an additional clue within it! If you can find one of them I’d be interested to hear about it.",
+      PARTS,
+      { date: "2026-12-20" },
+    ),
+    official("Anyone find a hint inside of the pages yet??", post("2134463332396699992"), {
+      date: "2026-12-20",
+    }),
+    community(
+      "Should the original post text be used for a simple table?",
+      player("CoolGuy67cl", "2134474514029580406"),
+      {
+        confirmation: confirmation(post("2134475389154324487"), "The author's Yes"),
+        date: "2026-12-20",
+      },
+    ),
+    official("Page 4 talks about it", post("2134516649151836363"), { date: "2026-12-20" }),
+    official(
+      "Correct layout not sure if it’s the correct permutations. You’ll have to try and see yourself",
+      post("2134519763112177901"),
+      { date: "2026-12-20" },
+    ),
+    official("I think someone said it in this post double check.", post("2134718027451236387"), {
+      date: "2026-12-20",
+    }),
+    official(
+      "Newspaper columns of filler words with 55 scattered through them (video)",
+      post("2134724561489084845"),
+      { date: "2026-12-20" },
+    ),
+    official(
+      "1 last hint will drop and then the puzzle will be fully back into your hands.",
+      post("2134761429404356674"),
+      { date: "2026-12-20" },
+    ),
+    official(
+      "Everything has been in the original Post since the first day. I didn’t make it easy so you can just claim 2k outright. It was a challenge to challenge those who love that. If you struggle to see it authenticity that is your own issue to figure out.",
+      post("2134845980608733481"),
+      { date: "2026-12-21" },
+    ),
+    official(
+      "It has like many others. Its solvable, just not an easy solve.",
+      post("2134858841213014394"),
+      { date: "2026-12-21" },
+    ),
+  ],
+  transactions: [
+    funding(
+      "6f2b30df09dacd79249bd16e014141bc9747eff9d39094334181942f3294a76b",
+      "2021-01-05 09:52:50",
+      0.02547616,
+    ),
+    decrease(
+      "82702e8a59babe3ad12ac5c7246f9ea98ad384860c9bbb119a6aeaf184146cb0",
+      "2021-10-20 18:11:46",
+      0.02032356,
+    ),
+    increase(
+      "9ca459e7e9172f68a17b6e9bbd418ed2f50479168ad2a3241821a2a8ba74e527",
+      "2021-11-03 13:51:15",
+      0.01928356,
+    ),
+    decrease(
+      "67dbb2436ed6d064b96b5854c31f74856e86152a11a4ea8224bbd3ba78984a21",
+      "2024-11-28 10:54:45",
+      0.0042,
+    ),
+  ],
+  assets: assets({
+    puzzle: "puzzle.jpg",
+    hints: [
+      "shanks.jpg",
+      "rainbow.mp4",
+      "table.jpg",
+      "bingo.mp4",
+      "chains.jpg",
+      "mirror.jpg",
+      "roll-safe.mp4",
+      "indicium.jpg",
+      "drive-thru.mp4",
+      "words.jpg",
+      "seeds.jpg",
+      "sight.jpg",
+      "newspaper.mp4",
+    ],
+    sourceUrl: PICTURE,
+    digests: [
+      digest("puzzle.jpg", "bbcc87598a9a01227b0168ff59ee78544b0481d96805c518c84cc04098adadb4", {
+        bytes: 337346,
+        url: PICTURE,
+        archive:
+          "https://web.archive.org/web/20250303015335id_/https://pbs.twimg.com/media/GfS12G-WUAE_Lt2?format=jpg&name=orig",
+      }),
+      digest("shanks.jpg", "11a3662a732c212bc12b9f96f77291ceda9628a9cf8c65eec9a2e08999bc3bdc", {
+        bytes: 45880,
+        url: SHANKS,
+      }),
+      digest("rainbow.mp4", "668c25d21aaf741f2658fed756a85a87494f99ddacb037405df42d4e2f52b67a", {
+        bytes: 90838,
+        url: RAINBOW,
+      }),
+      digest("table.jpg", "318cbca20201ec9385a4e5eb436e528db1fd81875a4bfd7484dececbfd9543e7", {
+        bytes: 75172,
+        url: TABLE,
+      }),
+      digest("bingo.mp4", "389725f278c766b258f047e3ce32ce185b1ae2a5cdc3728963e4c4c08b3babca", {
+        bytes: 72377,
+        url: BINGO,
+      }),
+      digest("chains.jpg", "b22fdabd4f85470a29c4e727adb3c27aaecb1092b99fd48ddc166411f7f0d3a5", {
+        bytes: 28772,
+        url: CHAINS,
+      }),
+      digest("mirror.jpg", "96202d06164268e0952b3460fcf7749c6aec1df62a8721273516b29f3a36dc7a", {
+        bytes: 220033,
+        url: MIRROR,
+      }),
+      digest("roll-safe.mp4", "fdbd025a483c8ffc8ec1d0556b6602836f7f7294cf96b6c5d5d51d55b7fd56d0", {
+        bytes: 40785,
+        url: ROLL_SAFE,
+      }),
+      digest("indicium.jpg", "536414f5761c8e5e0926980cdf52df811bd39f42ff19ed292ee0bd704bb2044b", {
+        bytes: 71043,
+        url: INDICIUM,
+      }),
+      digest("drive-thru.mp4", "aef8d6fbe99d232b8148abe749d4f55b303a43ca9befa22b5d357b5d5b347c61", {
+        bytes: 6758372,
+        url: DRIVE_THRU,
+      }),
+      digest("words.jpg", "acd7b071fea430c5bf1ae63f7a4cc1e9949f0366bfe126ba7b0e5069f7dd7a82", {
+        bytes: 98846,
+        url: WORDS,
+      }),
+      digest("seeds.jpg", "3f79ded4b9022854f78afc4da5a3f122c0082125607be37ee4666a7e1d7bf35b", {
+        bytes: 161647,
+        url: SEEDS,
+      }),
+      digest("sight.jpg", "ae9f2c2903dc0c91638f032a51f7e051d0079864fd5a3cb6a982be63f55a7516", {
+        bytes: 217908,
+        url: SIGHT,
+      }),
+      digest("newspaper.mp4", "1cc0073a539888c4ee3c726d77af3deee4dc01070073b6e1ac8635c06204414a", {
+        bytes: 1912986,
+        url: NEWSPAPER,
+      }),
+    ],
+  }),
+});
+
+/** Gem Finder's 9vw04 puzzle, one post on X for 0.02 BTC. */
+export class NineVw04Collection extends SingletonCollection {
+  /** Stable collection key used in puzzle identifiers. */
+  static readonly key = "9vw04";
+
+  /** Who posted the puzzle. */
+  static readonly author = party("GemfinderOfX", {
+    key: "gemfinderofx",
+    kind: PartyKind.Person,
+    aliases: ["Gem Finder", "IrrationalLibs"],
+    about:
+      "Published the 9vw04 Bitcoin puzzle on X in December 2024 and added hints through December 2026.",
+    profiles: [profile("twitter", "https://x.com/GemfinderOfX")],
+    facts: [
+      fact(
+        "Wrote of having been in Bitcoin for many years and offered 0.02 BTC to whoever finds the private key, all of it within the post.",
+        ANNOUNCEMENT,
+        { date: "2024-12-21" },
+      ),
+      fact(
+        "Confirmed the key is a WIF and named Daniel Shanks, the creator of baby step giant step, as a very important hint.",
+        ADDITIONAL,
+        { date: "2025-01-13" },
+      ),
+      fact(
+        "Posted a clue about every Nth character and a possible fixed interval skip cipher.",
+        post("2027938957112279215"),
+        { date: "2026-03-01" },
+      ),
+      fact(
+        "Said building the puzzle took about three months, by hand, and that a solve was expected within 6 to 12 months.",
+        post("2134378289288593558"),
+        { date: "2026-12-19" },
+      ),
+      fact(
+        "Posted the promised map, a site at 9vw04.9vw04.workers.dev, and said all hints from the original post remain correct.",
+        MAP,
+        { date: "2026-12-19" },
+      ),
+    ],
+  });
+
+  /** Every puzzle in this collection. */
+  static readonly puzzles = [gemfinderOfX9vw04];
+
+  /** Builds the canonical collection. */
+  constructor() {
+    super(NineVw04Collection.key, NineVw04Collection.author, {
+      puzzles: NineVw04Collection.puzzles,
+    });
+  }
+}
+
+/** Canonical collection instance. */
+export const nineVw04 = new NineVw04Collection();

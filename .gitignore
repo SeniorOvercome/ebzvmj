@@ -1,0 +1,20 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+node_modules
+dist
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.agents
+.claude
+.sisyphus
+.puzzles-packed-test-*
+docs/.nuxt
+docs/.output
+docs/.data
+docs/.nitro
+docs/.cache
+docs/.wrangler
+docs/node_modules

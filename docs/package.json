@@ -1,0 +1,48 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "NUXT_SITE_URL=https://puzzles.agntn.dev nuxt build",
+    "generate": "NUXT_SITE_URL=https://puzzles.agntn.dev nuxt generate",
+    "preview": "nuxt preview",
+    "deploy": "pnpm build && wrangler deploy",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@agntn/archives": "catalog:deps",
+    "@agntn/chains": "catalog:deps",
+    "@agntn/ciphers": "catalog:deps",
+    "@agntn/explorers": "catalog:deps",
+    "@agntn/hashes": "catalog:deps",
+    "@agntn/keys": "catalog:deps",
+    "@agntn/tools": "catalog:deps",
+    "@modelcontextprotocol/sdk": "catalog:deps",
+    "@nuxtjs/mcp-toolkit": "catalog:deps",
+    "@scure/base": "catalog:deps",
+    "@vueuse/core": "catalog:deps",
+    "agents": "catalog:deps",
+    "better-sqlite3": "catalog:deps",
+    "docus": "catalog:deps",
+    "nitropack": "catalog:deps",
+    "nuxt": "catalog:deps",
+    "ufo": "catalog:deps",
+    "zod": "catalog:deps"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "catalog:dev",
+    "@iconify-json/simple-icons": "catalog:dev",
+    "@iconify-json/token": "catalog:dev",
+    "@iconify-json/vscode-icons": "catalog:dev",
+    "@nuxt/content": "catalog:dev",
+    "@nuxt/ui": "catalog:dev",
+    "nuxt-og-image": "catalog:dev",
+    "shiki": "catalog:dev",
+    "typescript": "catalog:nuxt",
+    "vue": "catalog:dev",
+    "vue-tsc": "catalog:dev",
+    "wrangler": "catalog:dev"
+  },
+  "packageManager": "pnpm@12.29.0"
+}
